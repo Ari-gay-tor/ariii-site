@@ -1,0 +1,35 @@
+.icon {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  width: 5rem;
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  height: 2.6rem;
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+.icon:hover .art,
+.icon:focus-visible .art {
+  transform: translateY(-3px) rotate(-4deg);
+}
+
+.label {
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  font-family: var(--font-pixel);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.icon:hover .label,
+.icon:focus-visible .label {
+  background: var(--lavender-600);
+  color: var(--ivory-50);
+}

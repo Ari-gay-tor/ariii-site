@@ -1,0 +1,86 @@
+.window {
+  position: relative;
+  min-width: 0;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pixel), var(--shadow-soft);
+  overflow: hidden;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--accent-soft);
+  border-bottom: var(--border-width) solid var(--border-strong);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.35rem;
+  flex: none;
+}
+.dots i {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--pink-200);
+  transition: transform var(--dur-2) var(--ease-spring);
+}
+.dots i:nth-child(2) {
+  background: var(--butter-200);
+}
+.dots i:nth-child(3) {
+  background: var(--matcha-200);
+}
+.window:hover .dots i {
+  transform: scale(1.12);
+}
+
+.title {
+  flex: none;
+  font-family: var(--font-pixel);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+/* Classic pinstriped title-bar filler. */
+.stripes {
+  flex: 1;
+  min-width: 1rem;
+  height: 0.55rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--accent-strong) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0.75;
+}
+
+.meta {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.body {
+  padding: clamp(1.1rem, 0.8rem + 1.4vw, 1.9rem);
+}
+
+.flush {
+  padding: 0;
+}
+
+@media (max-width: 30rem) {
+  .meta {
+    display: none;
+  }
+}

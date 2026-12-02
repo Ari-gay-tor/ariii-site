@@ -1,0 +1,168 @@
+/*
+ * Design tokens: the only place colours, type, spacing, radii, shadows and
+ * motion are defined. Components read the semantic tokens (second block),
+ * never the raw palette, so a re-theme is an edit to this file alone.
+ */
+
+:root {
+  /* ---------- Raw palette ---------- */
+  --ivory-50: #fffdf8;
+  --ivory-100: #fbf8f1;
+  --ivory-200: #f4efe4;
+  --ivory-300: #e9e2d4;
+
+  --ink-900: #2a2538;
+  --ink-700: #4a4360;
+  --ink-500: #6b6482;
+
+  --lavender-100: #f1ecfc;
+  --lavender-200: #e2d9f8;
+  --lavender-300: #cbbdf1;
+  --lavender-400: #b3a1e8;
+  --lavender-600: #6a52b8;
+  --lavender-700: #523f96;
+
+  --pink-100: #fdeff4;
+  --pink-200: #f9d9e5;
+  --pink-300: #f2b9cd;
+  --pink-600: #ad4269;
+
+  --sky-100: #ebf5fc;
+  --sky-200: #d2e8f7;
+  --sky-300: #a8d2ee;
+  --sky-600: #2b6890;
+
+  --matcha-100: #f0f6e7;
+  --matcha-200: #dae8c6;
+  --matcha-300: #b7d196;
+  --matcha-600: #4a6929;
+
+  --butter-100: #fdf7e2;
+  --butter-200: #f8ebc0;
+  --butter-300: #f0d888;
+
+  --wood-300: #dcbd9f;
+  --wood-500: #a77d5b;
+
+  /* ---------- Semantic tokens ---------- */
+  --bg: var(--ivory-100);
+  --bg-dot: color-mix(in srgb, var(--lavender-400) 28%, transparent);
+  --surface: var(--ivory-50);
+  --surface-sunk: var(--ivory-200);
+  --text: var(--ink-900);
+  --text-soft: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --border: var(--ivory-300);
+  --border-strong: #b4a9cf;
+  --link: var(--lavender-600);
+  --link-hover: var(--lavender-700);
+  --focus: var(--lavender-600);
+  --selection: var(--pink-200);
+
+  /* ---------- Accents ----------
+   * Set data-accent="lavender|pink|sky|matcha|butter" on any element and
+   * its children get --accent-soft / --accent / --accent-strong / --accent-ink.
+   */
+  --accent-soft: var(--lavender-100);
+  --accent: var(--lavender-200);
+  --accent-strong: var(--lavender-300);
+  --accent-ink: var(--lavender-600);
+
+  /* ---------- Pixel-art palette (used by src/lib/sprites.ts) ---------- */
+  --px-ink: #3b3352;
+  --px-white: var(--ivory-50);
+  --px-mist: #ddd6ec;
+  --px-lav: var(--lavender-300);
+  --px-lav-deep: var(--lavender-600);
+  --px-pink: var(--pink-300);
+  --px-pink-deep: #d9668f;
+  --px-sky: var(--sky-300);
+  --px-sky-deep: #5b9cc8;
+  --px-matcha: var(--matcha-300);
+  --px-matcha-deep: #7da255;
+  --px-butter: var(--butter-300);
+  --px-wood: var(--wood-300);
+  --px-wood-deep: var(--wood-500);
+
+  /* ---------- Type ---------- */
+  --font-display: "Fraunces", Georgia, serif; /* overridden by next/font */
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-pixel: ui-monospace, monospace;
+
+  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --step--1: clamp(0.84rem, 0.81rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.18rem, 1.1rem + 0.4vw, 1.33rem);
+  --step-2: clamp(1.42rem, 1.28rem + 0.7vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.5rem + 1.2vw, 2.4rem);
+  --step-4: clamp(2.3rem, 1.75rem + 2.6vw, 3.9rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.3;
+  --leading-body: 1.62;
+
+  /* ---------- Space (4px base) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --page-max: 72rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+  --border-width: 1.5px;
+
+  --shadow-pixel: 4px 4px 0 var(--lavender-200);
+  --shadow-pixel-hover: 6px 6px 0 var(--lavender-300);
+  --shadow-soft: 0 18px 40px -24px rgb(82 63 150 / 0.35);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+}
+
+[data-accent="lavender"] {
+  --accent-soft: var(--lavender-100);
+  --accent: var(--lavender-200);
+  --accent-strong: var(--lavender-300);
+  --accent-ink: var(--lavender-600);
+}
+[data-accent="pink"] {
+  --accent-soft: var(--pink-100);
+  --accent: var(--pink-200);
+  --accent-strong: var(--pink-300);
+  --accent-ink: var(--pink-600);
+}
+[data-accent="sky"] {
+  --accent-soft: var(--sky-100);
+  --accent: var(--sky-200);
+  --accent-strong: var(--sky-300);
+  --accent-ink: var(--sky-600);
+}
+[data-accent="matcha"] {
+  --accent-soft: var(--matcha-100);
+  --accent: var(--matcha-200);
+  --accent-strong: var(--matcha-300);
+  --accent-ink: var(--matcha-600);
+}
+[data-accent="butter"] {
+  --accent-soft: var(--butter-100);
+  --accent: var(--butter-200);
+  --accent-strong: var(--butter-300);
+  --accent-ink: #7a5d12;
+}

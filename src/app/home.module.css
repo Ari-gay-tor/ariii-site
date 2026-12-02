@@ -1,0 +1,283 @@
+/* ---------------------------------------------------------------- hero */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--space-7);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.hello {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--pink-300);
+  border-radius: var(--radius-pill);
+  background: var(--pink-100);
+  color: var(--pink-600);
+}
+
+.where {
+  color: var(--text-muted);
+}
+
+.title {
+  font-size: var(--step-4);
+  font-weight: 450;
+  max-width: 13ch;
+}
+
+.lede {
+  max-width: 36rem;
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.now {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--border-strong);
+  font-size: var(--step--1);
+}
+.now div {
+  display: flex;
+  gap: var(--space-3);
+}
+.now dt {
+  flex: none;
+  width: 5.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  line-height: 1.9;
+  color: var(--lavender-600);
+}
+.now dt::before {
+  content: "▸ ";
+  color: var(--pink-600);
+}
+.now dd {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* --------------------------------------------------------------- board */
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "icons desk desk"
+    "icons clock sprout";
+  column-gap: var(--space-4);
+  align-items: start;
+}
+
+.desk {
+  grid-area: desk;
+}
+
+.scene {
+  padding: clamp(1rem, 0.5rem + 2vw, 2rem) clamp(1rem, 0.5rem + 2vw, 2rem) 0;
+  background:
+    radial-gradient(circle at 80% 20%, var(--ivory-50) 0 1.6rem, transparent 1.7rem),
+    linear-gradient(to bottom, var(--sky-100), var(--lavender-100));
+}
+
+.todo {
+  position: absolute;
+  top: -1.4rem;
+  right: -0.75rem;
+  z-index: 2;
+  width: 11.5rem;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+}
+.todoTitle {
+  margin-bottom: var(--space-1);
+  font-family: var(--font-pixel);
+  font-size: 0.66rem;
+  color: #7a5d12;
+}
+.todoList {
+  display: grid;
+  gap: 0.15rem;
+  font-size: var(--step--2);
+  line-height: 1.45;
+}
+.todoList li {
+  display: flex;
+  gap: 0.4rem;
+}
+.todoList li::before {
+  content: "☐";
+  flex: none;
+}
+.todoList li[data-done="true"] {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.todoList li[data-done="true"]::before {
+  content: "☑";
+}
+
+.clock,
+.sprout {
+  position: relative;
+  z-index: 1;
+  margin-top: -0.9rem;
+}
+.clock {
+  grid-area: clock;
+  rotate: -2deg;
+  margin-left: var(--space-4);
+}
+.sprout {
+  grid-area: sprout;
+  rotate: 1.5deg;
+  margin-right: var(--space-3);
+}
+
+.icons {
+  grid-area: icons;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+/* ------------------------------------------------------------ sections */
+
+.section {
+  margin-top: var(--space-7);
+}
+
+.intro {
+  max-width: 40rem;
+  margin-bottom: var(--space-5);
+  color: var(--text-soft);
+}
+
+.gardenRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.gardenNotes {
+  margin-top: var(--space-5);
+}
+
+.log {
+  position: sticky;
+  top: 6rem;
+}
+.logTitle {
+  font-size: var(--step-2);
+}
+.logSub {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--text-muted);
+}
+
+.teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+.teaserTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--step-3);
+}
+.teaserArt {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--pink-100);
+  border: 1px dashed var(--pink-300);
+  border-radius: var(--radius-lg);
+}
+
+/* -------------------------------------------------------------- mobile */
+
+@media (max-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board {
+    max-width: 34rem;
+    width: 100%;
+    margin-inline: auto;
+    margin-top: var(--space-4);
+  }
+  .gardenRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .log {
+    position: static;
+  }
+}
+
+@media (max-width: 34rem) {
+  .board {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "desk desk"
+      "clock sprout"
+      "note note"
+      "icons icons";
+    column-gap: var(--space-3);
+  }
+  .clock {
+    margin-left: var(--space-2);
+  }
+  .sprout {
+    margin-right: var(--space-1);
+  }
+  .todo {
+    grid-area: note;
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    margin: var(--space-6) var(--space-4) 0;
+  }
+  .icons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: var(--space-5);
+  }
+  .teaserArt {
+    width: 100%;
+    justify-content: space-around;
+    gap: var(--space-3);
+  }
+}

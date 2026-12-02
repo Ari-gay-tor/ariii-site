@@ -1,0 +1,26 @@
+.wrap {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.prompt {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--text-muted);
+}
+.user {
+  color: var(--pink-600);
+}
+.path {
+  margin-left: 0.35em;
+  color: var(--sky-600);
+}
+.dollar {
+  margin-left: 0.35em;
+  color: var(--lavender-600);
+}
+
+.heading {
+  font-size: var(--step-3);
+}

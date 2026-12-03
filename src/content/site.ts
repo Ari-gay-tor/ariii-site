@@ -15,9 +15,9 @@ export const site = {
   url: "https://ariii.me",
   location: "Kolkata, India",
   timezone: "Asia/Kolkata",
-  tagline: "Hobbies, writing and a few things made, from Kolkata.",
+  tagline: "Hobbies, writing and a few things made.",
   description:
-    "Ari's corner of the internet: motorcycles, PC builds, local AI, quiet horror games, microgreens, rabbit holes and writing. Software engineer in Kolkata.",
+    "Ari's corner of the internet: bikes, PC builds, local AI, quiet horror games, microgreens, rabbit holes and writing.",
   links: {
     github: "https://github.com/Ari-gay-tor",
     /** Booking page for a call. */
@@ -39,8 +39,8 @@ export const nav = [
 
 export const hero = {
   greeting: "Ari",
-  intro: "Software engineer in Kolkata.",
-  where: "Off the clock: motorcycles, PC builds, local AI, quiet horror games, microgreens, and the odd 2am rabbit hole.",
+  intro: "software dev, kolkata",
+  where: "Off the clock: bikes, PC builds, local AI, quiet horror games, microgreens, and the odd 2am rabbit hole.",
 } as const;
 
 /* ------------------------------------------------------------- passions */
@@ -70,9 +70,9 @@ export const passions: readonly Passion[] = [
   {
     slug: "riding",
     title: "riding",
-    blurb: "Motorcycles, and the culture around them.",
+    blurb: "Bikes, and the culture around them.",
     accent: "apricot",
-    detail: "tiny motorcycle",
+    detail: "tiny bike",
   },
   {
     slug: "pc-building",
@@ -158,7 +158,7 @@ export const work = {
 
 export const me = {
   intro: [
-    "Lives in Kolkata. Builds software for a living and for fun.",
+    "Builds software for a living and for fun.",
     "Likes understanding how things work a layer deeper than needed. Most of it learned by building something, breaking it, and working out why it broke.",
   ],
   facts: [
@@ -185,5 +185,5 @@ export const me = {
     ],
   },
   sayHi:
-    "Always up for talking motorcycles, PC builds, local models or a good horror game. Book a call, or say hi on GitHub.",
+    "Always up for talking bikes, PC builds, local models or a good horror game. Book a call, or say hi on GitHub.",
 } as const;

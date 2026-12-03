@@ -40,7 +40,7 @@ export function Footer() {
       </div>
       <div className={styles.ground}>
         <div className={styles.inner}>
-          <p className={styles.made}>made by hand in {site.location.split(",")[0]}, by {site.name}.</p>
+          <p className={styles.made}>made by hand by {site.name}.</p>
           <ul role="list" className={styles.links}>
             <li>
               <a href={site.links.github} target="_blank" rel="noreferrer">

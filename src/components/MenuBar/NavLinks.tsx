@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { nav } from "@/content/site";
+import { nav, site } from "@/content/site";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import styles from "./MenuBar.module.css";
 
@@ -20,6 +20,12 @@ export function NavLinks() {
             </li>
           );
         })}
+        <li>
+          <a href={site.links.cal} className={`${styles.link} ${styles.call}`} target="_blank" rel="noreferrer">
+            <span className={styles.callLong}>book a </span>call ↗
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
       </ul>
     </nav>
   );

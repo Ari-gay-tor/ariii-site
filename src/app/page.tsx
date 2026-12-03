@@ -51,7 +51,7 @@ export default async function Home() {
 
         <div className={styles.side}>
           <div className={`${styles.clock} ${styles.floatB}`}>
-            <Window title={site.location.split(",")[0].toLowerCase()} accent="lilac" reveal={false}>
+            <Window title="local time" accent="lilac" reveal={false}>
               <DeskClock />
             </Window>
           </div>

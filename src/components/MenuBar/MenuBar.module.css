@@ -61,6 +61,15 @@
   background: var(--periwinkle-100);
   color: var(--text);
 }
+.call {
+  white-space: nowrap;
+  margin-left: var(--space-1);
+  border: var(--border-width) solid var(--line);
+  color: var(--text);
+}
+.call:hover {
+  background: var(--blush-100);
+}
 .link[aria-current="page"] {
   background: var(--periwinkle-200);
   color: var(--text);
@@ -72,5 +81,8 @@
   }
   .link {
     padding-inline: 0.55rem;
+  }
+  .callLong {
+    display: none;
   }
 }

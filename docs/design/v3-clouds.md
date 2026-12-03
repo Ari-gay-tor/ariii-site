@@ -41,7 +41,7 @@ The site is a sky you drift down through.
 - Passions (from site.ts): riding (motorcycles and the culture), PC building,
   local AI, atmospheric horror games (SOMA, Alien: Isolation, Observation,
   Firewatch), microgreens, indie software, rabbit holes.
-- Work: "founding engineer at ClickLyft", GitHub, and the cal.com booking link.
+- Work: "founding engineer at ClickLyft", GitHub, and Ari's Google Calendar booking link (never cal.com/clicklyft, which is not Ari's).
   Projects shrink to a short list; no big portfolio grid.
 - Substack: https://ariririr.substack.com/feed (RSS). Show title, subtitle,
   date, cover image, link out. Handle 0, 1 and many posts gracefully (today: 1).

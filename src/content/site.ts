@@ -20,8 +20,8 @@ export const site = {
     "Ari's corner of the internet: bikes, PC builds, local AI, quiet horror games, microgreens, rabbit holes and writing.",
   links: {
     github: "https://github.com/Ari-gay-tor",
-    /** Booking page for a call. */
-    cal: "https://cal.com/clicklyft",
+    /** Booking page for a call (Google Calendar appointment schedule). */
+    cal: "https://calendar.app.google/sPCU7cpneEbdLDRB9",
     substack: "https://ariririr.substack.com",
     /** TODO(ari): a public email address. Empty = the email link is hidden. */
     email: "",

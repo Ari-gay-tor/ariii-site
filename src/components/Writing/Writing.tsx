@@ -66,10 +66,10 @@ export async function Writing() {
         eyebrow="writing"
         title={
           <>
-            Things I&apos;ve <em>written</em>
+            Long-form <em>thoughts</em>
           </>
         }
-        lede="Longer thoughts live on my Substack."
+        lede="Essays, on Substack."
       />
 
       {latest ? (
@@ -97,11 +97,11 @@ export async function Writing() {
       ) : (
         <Window title="writing" accent="blush" className={styles.empty}>
           <p className={styles.emptyText}>
-            I write on Substack. The latest post didn&apos;t load just now, but the whole archive is one click away.
+            The latest post didn&apos;t load just now, but the whole archive is one click away on Substack.
           </p>
           <p>
             <a className="btn btn--primary" href={site.links.substack} target="_blank" rel="noreferrer">
-              open my Substack ↗<span className="visually-hidden"> (opens in a new tab)</span>
+              open the Substack ↗<span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           </p>
         </Window>

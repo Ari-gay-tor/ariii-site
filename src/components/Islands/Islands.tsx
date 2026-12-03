@@ -30,10 +30,10 @@ export function Islands() {
         eyebrow="field notes, drifting"
         title={
           <>
-            What I&apos;m <em>into</em>
+            Off the <em>clock</em>
           </>
         }
-        lede="Small islands of things I keep coming back to."
+        lede="Small islands of things worth coming back to."
       />
       <div className={styles.field}>
         {passions.map((passion, i) => {

@@ -36,14 +36,14 @@ export default async function Home() {
             <p className={styles.lede}>{hero.intro}</p>
             <p className={styles.where}>{hero.where}</p>
             <div className={styles.actions}>
-              <a href="#writing" className="btn btn--primary">
-                read the latest
+              <a href="#into" className="btn btn--primary">
+                the hobbies
               </a>
-              <a href="#into" className="btn">
-                what I&apos;m into
+              <a href="#writing" className="btn">
+                the writing
               </a>
               <TransitionLink href="/me" className="btn">
-                more about me →
+                more →
               </TransitionLink>
             </div>
           </Window>
@@ -64,7 +64,7 @@ export default async function Home() {
                 </a>
               ) : (
                 <a href={site.links.substack} className={styles.essayLink} target="_blank" rel="noreferrer">
-                  <span className={styles.essayTitle}>I write on Substack</span>
+                  <span className={styles.essayTitle}>Essays on Substack</span>
                   <span className={styles.essayGo}>
                     open it ↗<span className="visually-hidden"> (opens in a new tab)</span>
                   </span>
@@ -75,8 +75,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <Writing />
       <Islands />
+      <Writing />
       <Workbench />
     </>
   );

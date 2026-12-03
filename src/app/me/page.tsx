@@ -6,7 +6,7 @@ import styles from "./me.module.css";
 
 export const metadata: Metadata = {
   title: "me",
-  description: "Who Ari is, the games on his shelf, what he does away from the keyboard, and how to say hi.",
+  description: "About Ari: the games on the shelf, life away from the keyboard, and how to say hi.",
   alternates: { canonical: "/me" },
 };
 
@@ -19,9 +19,9 @@ export default function MePage() {
     <div className="container">
       {/* --------------------------------------------------------- intro */}
       <section className={styles.intro} aria-labelledby="me-title">
-        <Window title="about me" accent="periwinkle" reveal={false} className={styles.about} meta={site.domain}>
+        <Window title="about" accent="periwinkle" reveal={false} className={styles.about} meta={site.domain}>
           <h1 id="me-title" className={styles.title}>
-            Hi, I&apos;m <em>Ari</em>.
+            <em>Ari</em>
           </h1>
           <div className={styles.prose}>
             {me.intro.map((p) => (
@@ -45,16 +45,16 @@ export default function MePage() {
       {/* ------------------------------------------------------ how I work */}
       <section className={styles.block} aria-labelledby="work-title">
         <div className={styles.pair}>
-          <Window title="how I work" accent="mint">
+          <Window title="approach" accent="mint">
             <h2 id="work-title" className={styles.h2}>
-              How I work
+              Way of working
             </h2>
             <div className={styles.prose}>
               {me.approach.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <ul role="list" className={styles.chips} data-accent="mint" aria-label="Tools I reach for">
+            <ul role="list" className={styles.chips} data-accent="mint" aria-label="Tools of choice">
               {me.stack.map((s) => (
                 <li key={s} className="chip">
                   {s}
@@ -75,7 +75,7 @@ export default function MePage() {
 
       {/* ------------------------------------------------------- shelf */}
       <section id="games" className={styles.block} aria-labelledby="shelf-title">
-        <SectionHead id="shelf-title" eyebrow="on the shelf" title={<>Games I <em>keep</em></>} lede={me.games.note} />
+        <SectionHead id="shelf-title" eyebrow="on the shelf" title={<>Games on the <em>shelf</em></>} lede={me.games.note} />
         <div className={styles.shelf}>
           <ul role="list" className={styles.spines} aria-label="Favourite games">
             {me.games.shelf.map((g, i) => (

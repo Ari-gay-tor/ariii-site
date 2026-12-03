@@ -18,7 +18,7 @@ export function Workbench() {
             book a call ↗<span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </div>
-        <p className={styles.sub}>A few things I&apos;ve made</p>
+        <p className={styles.sub}>A few things made</p>
         <ul role="list" className={styles.list}>
           {work.projects.map((p) => (
             <li key={p.name}>

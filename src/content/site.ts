@@ -15,9 +15,9 @@ export const site = {
   url: "https://ariii.me",
   location: "Kolkata, India",
   timezone: "Asia/Kolkata",
-  tagline: "I build things to find out how they work.",
+  tagline: "Hobbies, writing and a few things made, from Kolkata.",
   description:
-    "Ari's corner of the internet: writing, the things he's into, and a few things he's made. Lives in Kolkata, builds software for a living and for fun.",
+    "Ari's corner of the internet: motorcycles, PC builds, local AI, quiet horror games, microgreens, rabbit holes and writing. Software engineer in Kolkata.",
   links: {
     github: "https://github.com/Ari-gay-tor",
     /** Booking page for a call. */
@@ -38,10 +38,9 @@ export const nav = [
 /* ---------------------------------------------------------------- hero */
 
 export const hero = {
-  greeting: "Hi, I’m Ari.",
-  intro:
-    "I live in Kolkata and I build software, both for a living and for fun. I like understanding how things work a layer deeper than I need to.",
-  where: "This is where I keep what I’m into: the things I write, the things I tinker with, and the rabbit holes I fall down.",
+  greeting: "Ari",
+  intro: "Software engineer in Kolkata.",
+  where: "Off the clock: motorcycles, PC builds, local AI, quiet horror games, microgreens, and the odd 2am rabbit hole.",
 } as const;
 
 /* ------------------------------------------------------------- passions */
@@ -78,14 +77,14 @@ export const passions: readonly Passion[] = [
   {
     slug: "pc-building",
     title: "PC building",
-    blurb: "I like knowing what’s inside the box, and I like building the box.",
+    blurb: "Knowing what’s inside the box, and building the box.",
     accent: "mint",
     detail: "open case",
   },
   {
     slug: "local-ai",
     title: "local AI",
-    blurb: "Running models on my own hardware to see what they can really do.",
+    blurb: "Models running on home hardware, to see what they can really do.",
     accent: "lilac",
     detail: "glowing orb",
   },
@@ -93,7 +92,7 @@ export const passions: readonly Passion[] = [
     slug: "games",
     title: "atmospheric horror games",
     blurb:
-      "I’m drawn to atmospheric horror and quiet, immersive worlds: games that are more about where you are than what you’re shooting.",
+      "Atmospheric horror and quiet, immersive worlds: games more about where you are than what you’re shooting.",
     accent: "blush",
     detail: "lantern, dark doorway",
     shelf: ["SOMA", "Alien: Isolation", "Observation", "Firewatch"],
@@ -101,14 +100,14 @@ export const passions: readonly Passion[] = [
   {
     slug: "microgreens",
     title: "microgreens",
-    blurb: "A small windowsill garden. Things grow whether or not my code compiles.",
+    blurb: "A small windowsill garden. Things grow whether or not the code compiles.",
     accent: "mint",
     detail: "sprouting trays",
   },
   {
     slug: "indie-software",
     title: "indie software",
-    blurb: "Small, useful tools made by one person. I’d like to make more of them.",
+    blurb: "Small, useful tools made by one person. The plan is to make more of them.",
     accent: "periwinkle",
     detail: "workbench",
   },
@@ -159,9 +158,8 @@ export const work = {
 
 export const me = {
   intro: [
-    "I live in Kolkata and I build software, both for a living and for fun.",
-    "I like understanding how things work a layer deeper than I need to: how the parts of a system fit together, where the data actually goes, and why the simple-looking bit is never simple. Most of what I know came from building something, breaking it, and then working out why it broke.",
-    "I’m not an expert at everything, and this site isn’t pretending I am. It’s a record of what I’ve made and what I’m still figuring out.",
+    "Lives in Kolkata. Builds software for a living and for fun.",
+    "Likes understanding how things work a layer deeper than needed. Most of it learned by building something, breaking it, and working out why it broke.",
   ],
   facts: [
     { label: "based in", value: "Kolkata, India" },
@@ -170,16 +168,15 @@ export const me = {
     { label: "likes", value: "systems, side projects, atmospheric horror games" },
   ],
   dayJob: [
-    "I’m a founding engineer at ClickLyft, a small SaaS team in performance marketing and lead generation. The product covers customer acquisition, attribution, conversion funnels, lead routing, monetisation and revenue intelligence.",
-    "Being early means I work across the whole thing: product architecture, the implementation itself, and the technical decisions in between. It’s a good place to learn how a real system holds together.",
+    "Founding engineer at ClickLyft, a small SaaS team in performance marketing and lead generation. Being early means working across the whole thing: architecture, implementation and the decisions in between.",
   ],
   approach: [
-    "I want to get better by doing the real thing: building, breaking, debugging, and understanding systems end to end rather than stopping at the part I was asked to touch.",
-    "I like clean architecture and boring, maintainable code. I also like weird ideas, and turning a random thought into something that actually runs.",
+    "Building, breaking, debugging, and understanding systems end to end.",
+    "Clean architecture and boring, maintainable code, plus weird ideas turned into something that actually runs.",
   ],
   stack: ["TypeScript", "React", "Next.js", "Node.js", "Prisma", "SQL", "Docker"],
   games: {
-    note: "I’m drawn to atmospheric horror and quiet, immersive worlds: games that are more about where you are than what you’re shooting.",
+    note: "Atmospheric horror and quiet, immersive worlds: games more about where you are than what you’re shooting.",
     shelf: [
       { title: "SOMA", accent: "periwinkle" as Accent },
       { title: "Alien: Isolation", accent: "mint" as Accent },
@@ -188,5 +185,5 @@ export const me = {
     ],
   },
   sayHi:
-    "I’m happy to talk about systems, side projects, local models or a good horror game. Book a call, or find me on GitHub.",
+    "Always up for talking motorcycles, PC builds, local models or a good horror game. Book a call, or say hi on GitHub.",
 } as const;

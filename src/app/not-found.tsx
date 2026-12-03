@@ -32,9 +32,9 @@ export default function NotFound() {
       <Window title="404" accent="periwinkle" reveal={false} bodyClassName={styles.body}>
         <LostCloud />
         <h1 className={styles.heading}>This cloud got lost.</h1>
-        <p className={styles.text}>The page you were after isn&apos;t up here. Let&apos;s float back to somewhere that is.</p>
+        <p className={styles.text}>The page you were after isn&apos;t up here. Float back to somewhere that is.</p>
         <TransitionLink href="/" className="btn btn--primary">
-          take me home
+          back home
         </TransitionLink>
       </Window>
     </div>

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ari: I build things to find out how they work.";
+export const alt = "Ari: hobbies, writing and a few things made, from Kolkata.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -63,9 +63,9 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ display: "flex", fontSize: 128, lineHeight: 1, color: INK }}>Hi, I&apos;m Ari.</div>
+              <div style={{ display: "flex", fontSize: 128, lineHeight: 1, color: INK }}>Ari</div>
               <div style={{ display: "flex", marginTop: 28, fontSize: 42, color: INK }}>
-                I build things to find out how they work.
+                motorcycles · PC builds · local AI · quiet horror games · microgreens
               </div>
             </div>
             <div style={{ display: "flex", fontSize: 34, color: LINK }}>ariii.me</div>

@@ -54,7 +54,7 @@ export function Footer() {
             </li>
             <li>
               <a href={site.links.cal} target="_blank" rel="noreferrer">
-                book a call<span className="visually-hidden"> (opens in a new tab)</span>
+                say hi<span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>

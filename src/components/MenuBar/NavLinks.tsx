@@ -22,7 +22,7 @@ export function NavLinks() {
         })}
         <li>
           <a href={site.links.cal} className={`${styles.link} ${styles.call}`} target="_blank" rel="noreferrer">
-            <span className={styles.callLong}>book a </span>call ↗
+            say hi ↗
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </li>

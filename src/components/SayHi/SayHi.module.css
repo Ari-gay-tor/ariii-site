@@ -1,0 +1,36 @@
+.section {
+  padding-top: var(--space-9);
+}
+
+.window {
+  max-width: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.title {
+  font-size: var(--step-3);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-4);
+}
+
+.lead {
+  max-width: 32rem;
+  margin: 0 auto var(--space-5);
+  color: var(--text-soft);
+  font-size: var(--step-1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.note {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--blush-600);
+}

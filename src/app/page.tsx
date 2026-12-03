@@ -2,10 +2,9 @@ import { hero, site } from "@/content/site";
 import { getPosts } from "@/lib/substack";
 import { Window } from "@/components/Window/Window";
 import { DeskClock } from "@/components/DeskClock/DeskClock";
-import { TransitionLink } from "@/components/motion/TransitionLink";
 import { Writing } from "@/components/Writing/Writing";
 import { Islands } from "@/components/Islands/Islands";
-import { Workbench } from "@/components/Workbench/Workbench";
+import { SayHi } from "@/components/SayHi/SayHi";
 import styles from "./home.module.css";
 
 const personJsonLd = {
@@ -13,8 +12,6 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   url: site.url,
-  jobTitle: "Founding Engineer",
-  worksFor: { "@type": "Organization", name: "ClickLyft" },
   homeLocation: { "@type": "Place", name: site.location },
   sameAs: [site.links.github, site.links.substack],
 };
@@ -42,9 +39,9 @@ export default async function Home() {
               <a href="#writing" className="btn">
                 the writing
               </a>
-              <TransitionLink href="/me" className="btn">
-                more →
-              </TransitionLink>
+              <a href="#say-hi" className="btn">
+                say hi
+              </a>
             </div>
           </Window>
         </div>
@@ -77,7 +74,7 @@ export default async function Home() {
 
       <Islands />
       <Writing />
-      <Workbench />
+      <SayHi />
     </>
   );
 }

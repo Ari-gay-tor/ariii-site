@@ -17,7 +17,7 @@ export const site = {
   timezone: "Asia/Kolkata",
   tagline: "Hobbies, writing and a few things made.",
   description:
-    "Ari's corner of the internet: bikes, PC builds, local AI, quiet horror games, microgreens, rabbit holes and writing.",
+    "Ari's corner of the internet: bikes, PC builds, quiet horror games, microgreens, rabbit holes and writing. Always up for new friends.",
   links: {
     github: "https://github.com/Ari-gay-tor",
     /** Booking page for a call (Google Calendar appointment schedule). */
@@ -40,7 +40,7 @@ export const nav = [
 export const hero = {
   greeting: "Ari",
   intro: "software dev, kolkata",
-  where: "Off the clock: bikes, PC builds, local AI, quiet horror games, microgreens, and the odd 2am rabbit hole.",
+  where: "Mostly here for bikes, PC builds, quiet horror games, microgreens, and the odd 2am rabbit hole. Always up for new friends.",
 } as const;
 
 /* ------------------------------------------------------------- passions */
@@ -48,10 +48,8 @@ export const hero = {
 export type PassionSlug =
   | "riding"
   | "pc-building"
-  | "local-ai"
   | "games"
   | "microgreens"
-  | "indie-software"
   | "rabbit-holes";
 
 export type Passion = {
@@ -82,13 +80,6 @@ export const passions: readonly Passion[] = [
     detail: "open case",
   },
   {
-    slug: "local-ai",
-    title: "local AI",
-    blurb: "Models running on home hardware, to see what they can really do.",
-    accent: "lilac",
-    detail: "glowing orb",
-  },
-  {
     slug: "games",
     title: "atmospheric horror games",
     blurb:
@@ -105,13 +96,6 @@ export const passions: readonly Passion[] = [
     detail: "sprouting trays",
   },
   {
-    slug: "indie-software",
-    title: "indie software",
-    blurb: "Small, useful tools made by one person. The plan is to make more of them.",
-    accent: "periwinkle",
-    detail: "workbench",
-  },
-  {
     slug: "rabbit-holes",
     title: "rabbit holes",
     blurb: "Wikipedia at 2am, old forum threads, how things are made.",
@@ -120,61 +104,19 @@ export const passions: readonly Passion[] = [
   },
 ];
 
-/* ---------------------------------------------------------------- work */
-
-export type WorkProject = { name: string; line: string; href?: string };
-
-export const work = {
-  line: "By day: founding engineer at ClickLyft.",
-  /** A few things made. Links only where a public page exists. */
-  projects: [
-    {
-      name: "ANNA",
-      line: "A single-user personal assistant: chat and reminders powered by Gemini, as a desktop app.",
-    },
-    {
-      name: "wallflower",
-      line: "A Discord bot for “what did I miss?”. It reads a server’s history and summarises it.",
-    },
-    {
-      name: "DSA Masterclass",
-      line: "A beginner-first way to learn data structures: read it, watch it animate, build it.",
-      href: "https://dsam-three.vercel.app",
-    },
-    {
-      name: "Vault",
-      line: "A self-hosted secrets manager with role-based access, an audit log and versioned secrets.",
-      href: "https://github.com/Ari-gay-tor/Vault",
-    },
-    {
-      name: "Neural Net",
-      line: "An experimental “artificial brain” in C++ where synapses strengthen, weaken and age.",
-      href: "https://github.com/Ari-gay-tor/Neural-Net",
-    },
-  ] satisfies WorkProject[],
-} as const;
-
 /* ------------------------------------------------------------------ me */
 
 export const me = {
   intro: [
-    "Builds software for a living and for fun.",
-    "Likes understanding how things work a layer deeper than needed. Most of it learned by building something, breaking it, and working out why it broke.",
+    "Software dev by day. The rest of the time: bikes, quiet horror games, a windowsill of microgreens, and long 2am rabbit holes.",
+    "Writes things down on Substack now and then, and is always happy to make a new friend.",
   ],
   facts: [
-    { label: "based in", value: "Kolkata, India" },
-    { label: "studied", value: "Computer Science & Systems Engineering, KIIT" },
-    { label: "day job", value: "Founding engineer, ClickLyft" },
-    { label: "likes", value: "systems, side projects, atmospheric horror games" },
+    { label: "based in", value: "Kolkata" },
+    { label: "day job", value: "software dev" },
+    { label: "into", value: "bikes, horror games, plants" },
+    { label: "looking for", value: "new friends" },
   ],
-  dayJob: [
-    "Founding engineer at ClickLyft, a small SaaS team in performance marketing and lead generation. Being early means working across the whole thing: architecture, implementation and the decisions in between.",
-  ],
-  approach: [
-    "Building, breaking, debugging, and understanding systems end to end.",
-    "Clean architecture and boring, maintainable code, plus weird ideas turned into something that actually runs.",
-  ],
-  stack: ["TypeScript", "React", "Next.js", "Node.js", "Prisma", "SQL", "Docker"],
   games: {
     note: "Atmospheric horror and quiet, immersive worlds: games more about where you are than what you’re shooting.",
     shelf: [
@@ -184,6 +126,15 @@ export const me = {
       { title: "Firewatch", accent: "apricot" as Accent },
     ],
   },
-  sayHi:
-    "Always up for talking bikes, PC builds, local models or a good horror game. Book a call, or say hi on GitHub.",
+} as const;
+
+/* ------------------------------------------------------------- friends */
+
+/** The "say hi" invitation at the bottom of home and /me. */
+export const friends = {
+  title: "Up for new",
+  titleEm: "friends",
+  body: "Bikes, horror games, plants, a good rabbit hole, or nothing in particular. If any of it sounds like your kind of conversation, grab a slot and hop on a call.",
+  cta: "pick a time to chat",
+  note: "no agenda needed",
 } as const;

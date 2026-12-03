@@ -1,8 +1,6 @@
 import type { ComponentType } from "react";
 import { passions, type PassionSlug } from "@/content/site";
-import { AiIsland } from "./AiIsland";
 import { HorrorIsland } from "./HorrorIsland";
-import { IndieIsland } from "./IndieIsland";
 import { MicrogreensIsland } from "./MicrogreensIsland";
 import { PcIsland } from "./PcIsland";
 import { RabbitHoleIsland } from "./RabbitHoleIsland";
@@ -14,10 +12,8 @@ import styles from "./Islands.module.css";
 const ART: Record<PassionSlug, ComponentType<IslandProps>> = {
   riding: RidingIsland,
   "pc-building": PcIsland,
-  "local-ai": AiIsland,
   games: HorrorIsland,
   microgreens: MicrogreensIsland,
-  "indie-software": IndieIsland,
   "rabbit-holes": RabbitHoleIsland,
 };
 

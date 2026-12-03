@@ -65,7 +65,7 @@ export default function OpengraphImage() {
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", fontSize: 128, lineHeight: 1, color: INK }}>Ari</div>
               <div style={{ display: "flex", marginTop: 28, fontSize: 42, color: INK }}>
-                bikes · PC builds · local AI · quiet horror games · microgreens
+                bikes · PC builds · quiet horror games · microgreens · new friends
               </div>
             </div>
             <div style={{ display: "flex", fontSize: 34, color: LINK }}>ariii.me</div>

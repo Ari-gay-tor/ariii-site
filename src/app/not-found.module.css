@@ -1,29 +1,43 @@
-/* Colours, type and space come from tokens in src/styles/tokens.css. */
-
 .wrap {
-  max-width: 36rem;
-  margin-inline: auto;
-  padding: var(--space-7) var(--space-4) var(--space-8);
-  text-align: center;
+  display: grid;
+  place-items: center;
+  min-height: 70dvh;
+  padding: var(--space-8) var(--gutter) var(--space-6);
+}
+.wrap > * {
+  width: min(100%, 30rem);
 }
 
 .body {
   display: grid;
   justify-items: center;
   gap: var(--space-4);
+  text-align: center;
 }
 
 .heading {
-  font-size: var(--step-2);
+  font-size: var(--step-3);
 }
-
-.command {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+.text {
   color: var(--text-soft);
-  overflow-wrap: anywhere;
+  max-width: 24rem;
 }
 
-.art {
-  margin-block: var(--space-2);
+.cloud {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drift {
+    animation: drift 6s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(-6px, 0);
+    }
+    50% {
+      transform: translate(6px, -8px);
+    }
+  }
 }

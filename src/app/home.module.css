@@ -1,45 +1,28 @@
-/* ---------------------------------------------------------------- hero */
-/* Layout (pin, stage, poster) lives in components/Room/Room.module.css. */
+/* ------------------------------------------------------------------ hero */
 
-.copy {
+.hero {
   display: grid;
+  grid-template-columns: 1fr;
   gap: var(--space-5);
-}
-
-.eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-}
-
-.hello {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.2rem 0.75rem;
-  border: 1px solid var(--pink-300);
-  border-radius: var(--radius-pill);
-  background: var(--pink-100);
-  color: var(--pink-600);
-}
-
-.where {
-  color: var(--text-muted);
+  padding-top: var(--space-7);
 }
 
 .title {
   font-size: var(--step-4);
-  font-weight: 450;
-  max-width: 13ch;
+  line-height: 1;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  margin-bottom: var(--space-4);
 }
 
 .lede {
-  max-width: 36rem;
   font-size: var(--step-1);
-  line-height: 1.55;
+  line-height: 1.5;
+  max-width: 34rem;
+}
+
+.where {
+  margin-top: var(--space-3);
+  max-width: 34rem;
   color: var(--text-soft);
 }
 
@@ -47,123 +30,89 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-}
-
-.now {
-  display: grid;
-  gap: var(--space-1);
-  padding-top: var(--space-4);
-  border-top: 1px dashed var(--border-strong);
-  font-size: var(--step--1);
-}
-.now div {
-  display: flex;
-  gap: var(--space-3);
-}
-.now dt {
-  flex: none;
-  width: 5.5rem;
-  font-family: var(--font-mono);
-  font-size: var(--step--2);
-  line-height: 1.9;
-  color: var(--lavender-600);
-}
-.now dt::before {
-  content: "▸ ";
-  color: var(--pink-600);
-}
-.now dd {
-  margin: 0;
-  color: var(--text-soft);
-}
-
-.clock {
-  width: fit-content;
-  rotate: -1.5deg;
-}
-/* short desktop windows: the copy column needs the room */
-@media (min-width: 60rem) and (max-height: 50rem) {
-  .copy {
-    gap: var(--space-4);
-  }
-  .clock {
-    display: none;
-  }
-}
-
-/* ------------------------------------------------------------ sections */
-
-.section {
-  margin-top: var(--space-7);
-}
-
-.intro {
-  max-width: 40rem;
-  margin-bottom: var(--space-5);
-  color: var(--text-soft);
-}
-
-.gardenRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 17rem;
-  gap: var(--space-5);
-  align-items: start;
-}
-
-.gardenNotes {
   margin-top: var(--space-5);
 }
 
-.log {
-  position: sticky;
-  top: 6rem;
+.side {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
 }
-.logTitle {
-  font-size: var(--step-2);
+
+.essayLink {
+  display: grid;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--text);
 }
-.logSub {
-  margin-bottom: var(--space-4);
+.essayLink:hover .essayTitle {
+  text-decoration: underline;
+  text-decoration-color: var(--blush-300);
+  text-decoration-thickness: 2px;
+}
+.essayTitle {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 36;
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+.essayGo {
   font-family: var(--font-mono);
   font-size: var(--step--2);
-  color: var(--text-muted);
+  color: var(--blush-600);
 }
 
-.teaser {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-}
-.teaserTitle {
-  margin-bottom: var(--space-3);
-  font-size: var(--step-3);
-}
-.teaserArt {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  background: var(--pink-100);
-  border: 1px dashed var(--pink-300);
-  border-radius: var(--radius-lg);
-}
-
-/* -------------------------------------------------------------- mobile */
-
-@media (max-width: 60rem) {
-  .gardenRow {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 56rem) {
+  .hero {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 var(--space-4);
+    padding-top: var(--space-8);
+    min-height: min(44rem, 80svh);
+    align-items: start;
   }
-  .log {
-    position: static;
+  /* off-centre: the big window leans left, the small ones hang from the right and overlap it */
+  .heroMain {
+    grid-column: 1 / span 8;
+    grid-row: 1;
+    margin-top: var(--space-6);
+  }
+  .side {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    margin-left: calc(-1 * var(--space-6));
+    gap: var(--space-6);
+  }
+  .clock {
+    width: 12.5rem;
+    justify-self: end;
+  }
+  .essay {
+    width: 16.5rem;
+    margin-left: var(--space-5);
   }
 }
 
-@media (max-width: 34rem) {
-  .teaserArt {
-    width: 100%;
-    justify-content: space-around;
-    gap: var(--space-3);
+/* ------------------------------------------------------------------ float */
+
+/* The windows drift a few pixels. `translate` is its own property, so it never fights the
+ * open animation's transform. Reduced motion: still. */
+@media (prefers-reduced-motion: no-preference) {
+  .floatA {
+    animation: float 9s ease-in-out infinite;
+  }
+  .floatB {
+    animation: float 7s ease-in-out -2s infinite;
+  }
+  .floatC {
+    animation: float 8s ease-in-out -4.5s infinite;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -8px;
+    }
   }
 }

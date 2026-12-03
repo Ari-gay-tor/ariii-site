@@ -1,0 +1,256 @@
+/* ------------------------------------------------------------------ section */
+
+.section {
+  padding-top: var(--space-8);
+}
+
+
+/* A loose, staggered composition, not a grid of cards. */
+.field {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7) var(--space-5);
+}
+.slot {
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .field {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0 var(--space-4);
+  }
+  .slot {
+    grid-column: span 6;
+  }
+  /* second column sits lower than the first, the odd one out is centred */
+  .slot:nth-child(even) {
+    margin-top: 7rem;
+    margin-bottom: -7rem;
+  }
+  .slot:nth-child(7) {
+    grid-column: 4 / span 6;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .slot:nth-child(3),
+  .slot:nth-child(5) {
+    margin-top: 1rem;
+  }
+  .slot:nth-child(4) {
+    margin-top: 8rem;
+  }
+  .slot:nth-child(6) {
+    margin-top: 8rem;
+  }
+}
+
+/* ------------------------------------------------------------------ figure */
+
+.figure {
+  position: relative;
+  margin: 0;
+  color: var(--sky-ink);
+  overflow-x: clip;
+}
+
+.stage {
+  position: relative;
+}
+
+.svg {
+  width: 168%;
+  max-width: none;
+  margin-left: -34%;
+  height: auto;
+  overflow: visible;
+}
+
+.captions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+  margin-top: calc(-1 * var(--space-2));
+}
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.55;
+  color: var(--sky-ink);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--sky-ink);
+}
+.figLabel {
+  order: -1;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-left-width: 3px;
+}
+.extra {
+  display: block;
+  margin-top: var(--space-2);
+  font-style: italic;
+}
+
+.leaders {
+  display: none;
+}
+.leader {
+  fill: none;
+  stroke: var(--sky-ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.pin {
+  fill: var(--sky-ink);
+}
+
+@media (min-width: 48rem) {
+  .stage {
+    aspect-ratio: 520 / 360;
+  }
+  .svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin-left: 0;
+  }
+  .leaders {
+    display: inline;
+  }
+  .captions {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+  .caption {
+    position: absolute;
+    top: var(--y);
+    transform: translateY(-50%);
+    width: 24.4%;
+    padding: 0;
+    border: 0;
+    font-size: var(--step--2);
+    pointer-events: auto;
+  }
+  .caption[data-side="left"] {
+    left: 0;
+    text-align: right;
+  }
+  .caption[data-side="right"] {
+    right: 0;
+    text-align: left;
+  }
+}
+
+/* ------------------------------------------------------------------ motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .bob {
+    animation: bob 7s ease-in-out infinite;
+    animation-delay: var(--bob-delay, 0s);
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* Leaders draw in, then the captions fade up, once per figure. */
+  .leader {
+    transition: stroke-dashoffset 1s var(--ease-out) calc(250ms + var(--i, 0) * 200ms);
+  }
+  .pin,
+  .caption {
+    transition:
+      opacity 600ms ease calc(250ms + var(--i, 0) * 200ms),
+      transform 600ms var(--ease-out) calc(250ms + var(--i, 0) * 200ms);
+  }
+  :global(html[data-motion="ready"]) .figure:not([data-inview]) .leader {
+    stroke-dashoffset: 1;
+  }
+  :global(html[data-motion="ready"]) .figure:not([data-inview]) .pin {
+    opacity: 0;
+  }
+  :global(html[data-motion="ready"]) .figure:not([data-inview]) .caption {
+    opacity: 0;
+  }
+
+  .spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 6s linear infinite;
+  }
+  .spinSlow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 16s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      transform: scale(1.14);
+      opacity: 0.6;
+    }
+  }
+
+  .flicker {
+    animation: flicker 3.4s ease-in-out infinite;
+  }
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 0.85;
+    }
+    35% {
+      opacity: 0.55;
+    }
+    60% {
+      opacity: 0.95;
+    }
+    80% {
+      opacity: 0.7;
+    }
+  }
+
+  .blink {
+    animation: blink 1.4s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: sway 5s ease-in-out infinite;
+  }
+  @keyframes sway {
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+}

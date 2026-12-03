@@ -2,7 +2,7 @@
 
 Ari's corner of the internet. Next.js 16 (App Router) + TypeScript + CSS Modules. No UI library, no Tailwind.
 
-Design direction and the alternatives considered: [`docs/design/concepts.md`](docs/design/concepts.md).
+Design direction: [`docs/design/v3-clouds.md`](docs/design/v3-clouds.md) ("up in the clouds").
 
 ## Run it
 
@@ -10,53 +10,46 @@ Design direction and the alternatives considered: [`docs/design/concepts.md`](do
 npm install
 npm run dev          # http://localhost:3000
 npm run build        # production build
-npm run typecheck && npm run lint && npm run check:sprites
+npm run typecheck && npm run lint
 ```
 
-Visit `/system` locally for the living style guide (palette, type, components, every sprite). It is excluded from search engines.
+Force a time of day for the sky: add `?time=dawn`, `?time=day`, `?time=dusk`, `?time=night` or `?time=HH:MM` to any URL.
 
 ## Where to change things
 
 | I want to… | Edit |
 |---|---|
-| Change any words, projects, garden notes, log entries | `src/content/site.ts` (the only content file) |
-| Add a log entry | `log` in `src/content/site.ts`, newest first |
-| Change colours, font sizes, spacing, radii, shadows | `src/styles/tokens.css` (the only place values are defined) |
-| Re-theme a section | set `accent="lavender|pink|sky|matcha|butter"` on its `<Window>` |
-| Edit or add pixel art | `src/lib/sprites.ts` (text grids), then `npm run check:sprites` |
+| Change any words, passions, projects, links | `src/content/site.ts` (the only content file) |
+| Publish writing | Post on Substack. The homepage pulls the feed and refreshes it every hour. |
+| Change colours, type, spacing, radii, shadows | `src/styles/tokens.css` (the only place values are defined) |
+| Change the sky's colours per time of day | `src/components/Sky/palette.ts` |
+| Edit an island illustration | `src/components/Islands/<Name>Island.tsx` |
 | Change the homepage / me page layout | `src/app/page.tsx` + `home.module.css`, `src/app/me/page.tsx` + `me.module.css` |
-
-Search the repo for `TODO(ari)` to find content that still needs your input.
 
 ## Structure
 
 ```
 src/
-  app/                 routes: / , /me , /system , 404, robots, sitemap, OG image, favicon
-  components/          one folder per component (tsx + module.css)
-    Window/            the retro window frame every section sits in
-    PixelArt.tsx       renders a sprite grid as a crisp SVG
-    MenuBar/ Marquee/ Footer/
-    DeskClock/         live Kolkata time (client)
-    Sprout/            the waterable plant (client)
-    Projects/          file-explorer project grid with filters (client)
-    Garden/            digital-garden notes + log
-    StickyNote/ SectionLabel/ DesktopIcon/
+  app/                 routes: / , /me , 404, robots, sitemap, OG image, favicon
+  components/
+    Sky/               live WebGL sky (Kolkata time of day, clouds, scroll descent)
+    Window/            the soft window frame every section sits in
+    Writing/           Substack posts
+    Islands/           one illustrated floating island per passion
+    Workbench/         day job, links, a few things I've made
+    MenuBar/ Footer/ DeskClock/ Cloud/ SectionHead/
+    motion/            smooth scroll, reveal, cloud page transition
   content/site.ts      all copy and data
-  lib/sprites.ts       pixel art + palette
+  lib/substack.ts      RSS fetch + parse (cached, static)
   styles/tokens.css    design tokens
 ```
 
 Rules of the system:
-- Components use **semantic tokens** (`--surface`, `--text-soft`, `--accent-*`), never raw hex.
+- Components use **semantic tokens**, never raw hex.
+- Windows stay light at every time of day; text placed straight on the sky uses `var(--sky-ink)`.
 - Every interactive element works with a keyboard and has a visible focus ring.
-- All motion stops under `prefers-reduced-motion`.
-- Only the clock, the sprout, the project filter and the nav's active-link state ship JavaScript to the browser.
+- All motion stops under `prefers-reduced-motion`; the sky becomes a still frame.
 
-## Deploy (Vercel)
+## Deploy
 
-1. Push this repo to GitHub.
-2. In Vercel: **Add New → Project →** import the repo. The defaults work.
-3. Project **Settings → Domains → add `ariii.me`** and `www.ariii.me` (redirect www → apex).
-4. At your domain registrar, set the DNS records Vercel shows (usually `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`).
-5. `ariii.shop` is not used yet. Leave it parked, or add it in Vercel and redirect it to `ariii.me`.
+Vercel (Hobby). Every push to `main` deploys to https://ariii.me.

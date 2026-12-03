@@ -41,7 +41,7 @@ function partOfDay(hour: number) {
   return "night";
 }
 
-/** A little desk clock showing Ari's local time in Kolkata. */
+/** Ari's local time in Kolkata. Client-only: the server renders a quiet placeholder. */
 export function DeskClock({ className }: { className?: string }) {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [time, date] = snapshot ? snapshot.split("|") : ["--:--", ""];
@@ -50,10 +50,6 @@ export function DeskClock({ className }: { className?: string }) {
 
   return (
     <div className={cx(styles.clock, className)}>
-      <p className={styles.label}>
-        <span>kolkata</span>
-        <span>{snapshot && !Number.isNaN(hour) ? partOfDay(hour) : "ist"}</span>
-      </p>
       <p className={styles.time}>
         <span className="visually-hidden">Ari&apos;s local time: </span>
         <time suppressHydrationWarning>
@@ -64,7 +60,9 @@ export function DeskClock({ className }: { className?: string }) {
           {mm}
         </time>
       </p>
-      <p className={styles.date}>{date || " "}</p>
+      <p className={styles.date}>
+        {snapshot && !Number.isNaN(hour) ? `${partOfDay(hour)} · ${date}` : " "}
+      </p>
     </div>
   );
 }

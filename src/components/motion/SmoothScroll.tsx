@@ -32,7 +32,7 @@ function safeDecode(value: string): string {
  * Lands on a hash after a route change or on a deep link. The browser and Next scroll there
  * too, but the page may still be laying out (and the browser may move the scroll position with
  * it), so this lands again whenever the body changes size, until it settles, the visitor takes
- * over, or time runs out. The landing is instant: route changes happen under the pixel wipe,
+ * over, or time runs out. The landing is instant: route changes happen under the cloud wipe,
  * and native scroll-padding-top keeps the target below the menu bar. Returns the stop function.
  */
 function landOnHash(hash: string): () => void {

@@ -43,7 +43,7 @@ export function watchInView(
 /**
  * Returns `[ref, inView]`. Attach `ref` to the element you want to watch.
  * `ref` is a callback ref (it stores the node in state), so it can be passed to any
- * element type, including the dynamic heading tags used by ScrambleText.
+ * element type, including dynamic heading tags.
  */
 export function useInView<T extends Element = HTMLElement>(
   options: InViewOptions = {},

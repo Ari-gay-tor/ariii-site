@@ -1,66 +1,75 @@
 .window {
   position: relative;
   min-width: 0;
-  background: var(--surface);
-  border: var(--border-width) solid var(--border-strong);
+  /* High opacity so text contrast never depends on the sky. */
+  background: rgb(255 253 248 / 0.95);
+  border: var(--border-width) solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-pixel), var(--shadow-soft);
+  box-shadow: var(--shadow-window);
   overflow: hidden;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .titlebar {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 2.25rem;
-  padding: 0.4rem 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
   background: var(--accent-soft);
-  border-bottom: var(--border-width) solid var(--border-strong);
+  border-bottom: var(--border-width) solid var(--line);
 }
 
 .dots {
   display: inline-flex;
-  gap: 0.35rem;
+  gap: 0.4rem;
   flex: none;
 }
 .dots i {
-  width: 0.62rem;
-  height: 0.62rem;
-  border-radius: 50%;
-  border: 1.5px solid var(--border-strong);
-  background: var(--pink-200);
+  width: 0.75rem;
+  height: 0.75rem;
+  border: var(--border-width) solid var(--line);
+  background: var(--blush-300);
+  /* slightly uneven, like they were drawn by hand */
+  border-radius: 52% 48% 50% 50% / 50% 52% 48% 50%;
   transition: transform var(--dur-2) var(--ease-spring);
 }
 .dots i:nth-child(2) {
-  background: var(--butter-200);
+  background: var(--apricot-300);
+  border-radius: 48% 52% 51% 49% / 52% 48% 52% 48%;
 }
 .dots i:nth-child(3) {
-  background: var(--matcha-200);
+  background: var(--mint-300);
+  border-radius: 50% 50% 47% 53% / 49% 51% 50% 50%;
 }
 .window:hover .dots i {
-  transform: scale(1.12);
+  transform: scale(1.15);
 }
 
 .title {
   flex: none;
-  font-family: var(--font-pixel);
-  font-size: var(--step--2);
-  letter-spacing: 0.04em;
-  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.01em;
+  color: var(--text);
   white-space: nowrap;
 }
 
-/* Classic pinstriped title-bar filler. */
-.stripes {
+/* Hand-drawn wavy filler in the title bar. */
+.squiggle {
   flex: 1;
   min-width: 1rem;
-  height: 0.55rem;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--accent-strong) 0 1px,
-    transparent 1px 3px
-  );
-  opacity: 0.75;
+  height: 0.5rem;
+  overflow: visible;
+  opacity: 0.8;
+}
+.squiggle path {
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .meta {
@@ -85,72 +94,34 @@
   }
 }
 
-/* ---------- Open: zoom-rect, then the frame and content appear ----------
+/* ---------- Open: a soft scale-up with a gentle overshoot ----------
  * Runs once per window, the first time it scrolls into view (Reveal sets data-inview on its
- * wrapper). The hidden states apply only after JS has run (html[data-motion="ready"]), so
+ * wrapper). The hidden state applies only after JS has run (html[data-motion="ready"]), so
  * no-JS and SSR show every window. Reduced motion: none of this applies. */
-.zoom {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.zoom i {
-  position: absolute;
-  inset: 0;
-  border: var(--border-width) solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  opacity: 0;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   :global(html[data-motion="ready"]) :global([data-reveal]:not([data-inview])) > .window {
-    background-color: transparent;
-    border-color: transparent;
-    box-shadow: none;
-  }
-  :global(html[data-motion="ready"]) :global([data-reveal]:not([data-inview])) > .window > .titlebar,
-  :global(html[data-motion="ready"]) :global([data-reveal]:not([data-inview])) > .window > .body {
     opacity: 0;
+    transform: translateY(18px) scale(0.93);
   }
 
   :global([data-reveal][data-inview]) > .window {
-    transition:
-      background-color var(--dur-3) var(--ease-out) 260ms,
-      border-color var(--dur-3) var(--ease-out) 260ms,
-      box-shadow var(--dur-3) var(--ease-out) 260ms;
-  }
-  :global([data-reveal][data-inview]) > .window > .titlebar,
-  :global([data-reveal][data-inview]) > .window > .body {
-    animation: window-in var(--dur-2) var(--ease-out) 260ms both;
-  }
-  :global([data-reveal][data-inview]) > .window > .zoom i {
-    animation: zoom-rect 180ms steps(3, end) both;
-  }
-  :global([data-reveal][data-inview]) > .window > .zoom i:nth-child(2) {
-    animation-delay: 40ms;
-  }
-  :global([data-reveal][data-inview]) > .window > .zoom i:nth-child(3) {
-    animation-delay: 80ms;
+    animation: window-open 720ms var(--ease-out) both;
   }
 }
 
-@keyframes zoom-rect {
-  from {
+@keyframes window-open {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.93);
+  }
+  55% {
     opacity: 1;
-    transform: scale(0.6);
+    transform: translateY(-3px) scale(1.022);
   }
-  to {
-    opacity: 0;
-    transform: scale(1);
+  78% {
+    transform: translateY(1px) scale(0.994);
   }
-}
-
-@keyframes window-in {
-  from {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-  to {
+  100% {
     opacity: 1;
     transform: none;
   }

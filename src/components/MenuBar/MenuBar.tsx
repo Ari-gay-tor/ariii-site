@@ -1,24 +1,19 @@
-import Link from "next/link";
 import { site } from "@/content/site";
-import { PixelArt } from "@/components/PixelArt";
+import { Cloud } from "@/components/Cloud/Cloud";
+import { TransitionLink } from "@/components/motion/TransitionLink";
 import { NavLinks } from "./NavLinks";
 import styles from "./MenuBar.module.css";
 
-/** Sticky top bar, styled like a desktop OS menu bar. */
+/** Sticky floating pill at the top: the one header that sits directly in <body>. */
 export function MenuBar() {
   return (
     <header className={styles.bar}>
-      <div className={styles.inner}>
-        <Link href="/" className={styles.brand} aria-label={`${site.domain}, home`}>
-          <PixelArt name="sprout2" size={22} />
+      <div className={styles.pill}>
+        <TransitionLink href="/" className={styles.brand} aria-label={`${site.domain}, home`}>
+          <Cloud size={30} />
           <span>{site.domain}</span>
-        </Link>
+        </TransitionLink>
         <NavLinks />
-        <p className={styles.status}>
-          <span className={styles.dot} aria-hidden="true" />
-          <span className="visually-hidden">Status: </span>
-          {site.status}
-        </p>
       </div>
     </header>
   );

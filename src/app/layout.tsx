@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces, JetBrains_Mono, Silkscreen } from "next/font/google";
+import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { MenuBar } from "@/components/MenuBar/MenuBar";
-import { Marquee } from "@/components/Marquee/Marquee";
 import { Footer } from "@/components/Footer/Footer";
-import { PixelWipeProvider } from "@/components/motion/PixelWipe";
+import { CloudWipeProvider } from "@/components/motion/CloudWipe";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Sky } from "@/components/Sky/Sky";
 import "@/styles/tokens.css";
 import "./globals.css";
 
+// Fraunces with its SOFT and opsz axes: globals.css sets SOFT to 100 for the dreamy look.
 const display = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
@@ -18,7 +19,6 @@ const display = Fraunces({
 });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const pixel = Silkscreen({ subsets: ["latin"], weight: "400", variable: "--font-pixel", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -40,26 +40,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf8f1",
+  themeColor: "#b9c6f2",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${pixel.variable}`}>
+    <html lang="en" suppressHydrationWarning data-daypart="day" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
+        <Sky timeZone={site.timezone} />
         <SmoothScroll />
-        <PixelWipeProvider>
+        <CloudWipeProvider>
           <a href="#main" className="skip-link">
             Skip to content
           </a>
           <MenuBar />
-          <Marquee items={site.marquee} />
           <main id="main" tabIndex={-1}>
             {children}
           </main>
           <Footer />
-        </PixelWipeProvider>
+        </CloudWipeProvider>
       </body>
     </html>
   );

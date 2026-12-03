@@ -1,0 +1,21 @@
+.head {
+  max-width: 34rem;
+  margin-bottom: var(--space-6);
+  color: var(--sky-ink);
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
+}
+.title {
+  font-size: var(--step-3);
+  color: var(--sky-ink);
+}
+.title em {
+  color: inherit;
+}
+.lede {
+  margin-top: var(--space-3);
+}

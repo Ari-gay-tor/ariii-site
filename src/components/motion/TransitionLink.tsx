@@ -2,18 +2,18 @@
 
 import Link from "next/link";
 import type { ComponentProps, MouseEvent } from "react";
-import { usePixelWipe } from "./PixelWipe";
+import { useCloudWipe } from "./CloudWipe";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 type Props = Omit<ComponentProps<typeof Link>, "href"> & { href: string };
 
 /**
- * next/link that plays the pixel wipe for a plain left click to another route. Modifier
+ * next/link that plays the cloud wipe for a plain left click to another route. Modifier
  * clicks, new tabs, same-page links (including hash links) and reduced motion all get the
  * normal Link behaviour.
  */
 export function TransitionLink({ href, onClick, ...rest }: Props) {
-  const wipe = usePixelWipe();
+  const wipe = useCloudWipe();
   const reduced = usePrefersReducedMotion();
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {

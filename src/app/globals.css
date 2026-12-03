@@ -13,8 +13,26 @@
 html {
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
+  /* Smooth scrolling is Lenis (JS). A native smooth scroll would also animate Next's
+   * scroll-to-top on route changes, which the pixel wipe would expose. */
+  scroll-behavior: auto;
   scroll-padding-top: 6rem;
+}
+
+/* Smooth scroll: Lenis (src/components/motion/SmoothScroll.tsx). Lenis CSS from
+ * node_modules/lenis/dist/lenis.css, plus scroll-behavior off so it doesn't fight Lenis. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
 }
 
 body {
@@ -104,6 +122,11 @@ p {
   outline: 2.5px solid var(--focus);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
+}
+
+/* Programmatic focus on #main (skip link, route changes) should not draw a box round the page. */
+main[tabindex="-1"]:focus {
+  outline: none;
 }
 
 /* ---------- Utilities ---------- */
@@ -216,6 +239,31 @@ p {
     opacity: 0;
   }
 }
+
+/* ---------- Pixel cursor (fine pointers only) ----------
+ * The art and hotspots are in src/lib/cursors.ts. The rules between the markers are generated
+ * from that file (see the comment at the top of it). Edit the grids there, then regenerate.
+ * Inputs keep the text cursor. */
+/* BEGIN pixel-cursors */
+@media (pointer: fine) {
+  html {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='38' viewBox='0 0 12 19' shape-rendering='crispEdges'%3E%3Cpath fill='%233b3352' d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM10 10h1v1h-1zM0 11h1v1h-1zM6 11h6v1h-6zM0 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM0 15h2v1h-2zM7 15h1v1h-1zM10 15h1v1h-1zM0 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM9 18h2v1h-2z'/%3E%3Cpath fill='%23fffdf8' d='M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h9v1h-9zM1 11h5v1h-5zM1 12h3v1h-3zM5 12h2v1h-2zM1 13h2v1h-2zM6 13h2v1h-2zM1 14h1v1h-1zM7 14h2v1h-2zM8 15h2v1h-2zM9 16h2v1h-2zM9 17h1v1h-1z'/%3E%3C/svg%3E") 0 0, auto;
+  }
+  a,
+  button,
+  [role="button"],
+  label,
+  summary,
+  select {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%233b3352' d='M4 0h2v1h-2zM3 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM6 4h3v1h-3zM3 5h1v1h-1zM6 5h1v1h-1zM9 5h3v1h-3zM1 6h3v1h-3zM6 6h1v1h-1zM9 6h1v1h-1zM12 6h2v1h-2zM0 7h1v1h-1zM3 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM5 13h7v1h-7z'/%3E%3Cpath fill='%23fffdf8' d='M4 1h2v1h-2zM4 2h2v1h-2zM4 3h2v1h-2zM4 4h2v1h-2zM4 5h2v1h-2zM7 5h2v1h-2zM4 6h2v1h-2zM7 6h2v1h-2zM10 6h2v1h-2zM1 7h2v1h-2zM4 7h10v1h-10zM1 8h2v1h-2zM4 8h10v1h-10zM2 9h12v1h-12zM3 10h10v1h-10zM4 11h8v1h-8zM5 12h6v1h-6z'/%3E%3C/svg%3E") 8 0, pointer;
+  }
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+}
+/* END pixel-cursors */
 
 @media (prefers-reduced-motion: reduce) {
   html {

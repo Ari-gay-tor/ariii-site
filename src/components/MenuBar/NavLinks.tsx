@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav } from "@/content/site";
+import { TransitionLink } from "@/components/motion/TransitionLink";
 import styles from "./MenuBar.module.css";
 
 export function NavLinks() {
@@ -14,9 +14,9 @@ export function NavLinks() {
           const current = !item.href.includes("#") && item.href === pathname;
           return (
             <li key={item.href}>
-              <Link href={item.href} aria-current={current ? "page" : undefined} className={styles.link}>
+              <TransitionLink href={item.href} aria-current={current ? "page" : undefined} className={styles.link}>
                 {item.label}
-              </Link>
+              </TransitionLink>
             </li>
           );
         })}

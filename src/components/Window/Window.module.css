@@ -84,3 +84,74 @@
     display: none;
   }
 }
+
+/* ---------- Open: zoom-rect, then the frame and content appear ----------
+ * Runs once per window, the first time it scrolls into view (Reveal sets data-inview on its
+ * wrapper). The hidden states apply only after JS has run (html[data-motion="ready"]), so
+ * no-JS and SSR show every window. Reduced motion: none of this applies. */
+.zoom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.zoom i {
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-motion="ready"]) :global([data-reveal]:not([data-inview])) > .window {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  :global(html[data-motion="ready"]) :global([data-reveal]:not([data-inview])) > .window > .titlebar,
+  :global(html[data-motion="ready"]) :global([data-reveal]:not([data-inview])) > .window > .body {
+    opacity: 0;
+  }
+
+  :global([data-reveal][data-inview]) > .window {
+    transition:
+      background-color var(--dur-3) var(--ease-out) 260ms,
+      border-color var(--dur-3) var(--ease-out) 260ms,
+      box-shadow var(--dur-3) var(--ease-out) 260ms;
+  }
+  :global([data-reveal][data-inview]) > .window > .titlebar,
+  :global([data-reveal][data-inview]) > .window > .body {
+    animation: window-in var(--dur-2) var(--ease-out) 260ms both;
+  }
+  :global([data-reveal][data-inview]) > .window > .zoom i {
+    animation: zoom-rect 180ms steps(3, end) both;
+  }
+  :global([data-reveal][data-inview]) > .window > .zoom i:nth-child(2) {
+    animation-delay: 40ms;
+  }
+  :global([data-reveal][data-inview]) > .window > .zoom i:nth-child(3) {
+    animation-delay: 80ms;
+  }
+}
+
+@keyframes zoom-rect {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -73,7 +73,7 @@ export default function MePage() {
           {/* TODO(ari): swap the plant for a photo if you'd like one here. */}
           <figure className={styles.polaroid}>
             <div className={styles.photo}>
-              <PixelArt name="sprout3" size="58%" />
+              <PixelArt name="sprout3" size="58%" assemble />
             </div>
             <figcaption>no photo yet, so here&apos;s a plant</figcaption>
           </figure>
@@ -120,7 +120,7 @@ export default function MePage() {
 
       {/* ------------------------------------------------------- day job */}
       <section className={styles.block} aria-labelledby="job-title">
-        <Window title="clicklyft/" accent="pink" meta="founding engineer"bodyClassName={styles.job}>
+        <Window title="clicklyft/" accent="pink" meta="founding engineer" bodyClassName={styles.job}>
           <div>
             <SectionLabel id="job-title" command="cd ~/work">
               {me.dayJob.title}
@@ -146,7 +146,7 @@ export default function MePage() {
       </section>
 
       {/* ------------------------------------------------------- shelf */}
-      <section className={styles.block} aria-labelledby="shelf-title">
+      <section id="games" className={styles.block} aria-labelledby="shelf-title">
         <div className={styles.shelfRow}>
           <div>
             <SectionLabel id="shelf-title" command="ls ~/shelf/games">
@@ -185,7 +185,7 @@ export default function MePage() {
           {me.room.map((r) => (
             <li key={r.title} className={styles.tile} data-accent={r.accent}>
               <span className={styles.tileArt}>
-                <PixelArt name={r.icon} size={40} />
+                <PixelArt name={r.icon} size={40} assemble />
               </span>
               <h3>{r.title}</h3>
               <p>{r.body}</p>
@@ -204,7 +204,10 @@ export default function MePage() {
             </h2>
             <p className={styles.lead}>{me.sayHi}</p>
             <div className={styles.hiLinks}>
-              <a href={site.links.github} className="btn btn--primary" target="_blank" rel="noreferrer">
+              <a href={site.links.cal} className="btn btn--primary" target="_blank" rel="noreferrer">
+                book a call ↗<span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <a href={site.links.github} className="btn" target="_blank" rel="noreferrer">
                 github ↗<span className="visually-hidden"> (opens in a new tab)</span>
               </a>
               {site.links.email ? (

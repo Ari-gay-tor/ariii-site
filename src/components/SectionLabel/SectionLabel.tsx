@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
+import { ScrambleText } from "@/components/motion/ScrambleText";
 import styles from "./SectionLabel.module.css";
 
 type Props = {
@@ -11,7 +12,10 @@ type Props = {
   children: ReactNode;
 };
 
-/** A section heading with a small shell-prompt line above it. */
+/**
+ * A section heading with a small shell-prompt line above it. Plain-text headings decode
+ * once when they scroll into view; anything with markup renders as before.
+ */
 export function SectionLabel({ command, id, level = 2, className, children }: Props) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
@@ -21,9 +25,13 @@ export function SectionLabel({ command, id, level = 2, className, children }: Pr
         <span className={styles.path}>~</span>
         <span className={styles.dollar}>$</span> {command}
       </p>
-      <Heading id={id} className={styles.heading}>
-        {children}
-      </Heading>
+      {typeof children === "string" ? (
+        <ScrambleText as={Heading} id={id} className={styles.heading} text={children} />
+      ) : (
+        <Heading id={id} className={styles.heading}>
+          {children}
+        </Heading>
+      )}
     </div>
   );
 }

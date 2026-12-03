@@ -1,12 +1,5 @@
 /* ---------------------------------------------------------------- hero */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-  align-items: center;
-  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--space-7);
-}
+/* Layout (pin, stage, poster) lives in components/Room/Room.module.css. */
 
 .copy {
   display: grid;
@@ -84,88 +77,18 @@
   color: var(--text-soft);
 }
 
-/* --------------------------------------------------------------- board */
-
-.board {
-  position: relative;
-  display: grid;
-  grid-template-columns: 5.25rem minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas:
-    "icons desk desk"
-    "icons clock sprout";
-  column-gap: var(--space-4);
-  align-items: start;
-}
-
-.desk {
-  grid-area: desk;
-}
-
-.scene {
-  padding: clamp(1rem, 0.5rem + 2vw, 2rem) clamp(1rem, 0.5rem + 2vw, 2rem) 0;
-  background:
-    radial-gradient(circle at 80% 20%, var(--ivory-50) 0 1.6rem, transparent 1.7rem),
-    linear-gradient(to bottom, var(--sky-100), var(--lavender-100));
-}
-
-.todo {
-  position: absolute;
-  top: -1.4rem;
-  right: -0.75rem;
-  z-index: 2;
-  width: 11.5rem;
-  padding: var(--space-4) var(--space-4) var(--space-3);
-}
-.todoTitle {
-  margin-bottom: var(--space-1);
-  font-family: var(--font-pixel);
-  font-size: 0.66rem;
-  color: #7a5d12;
-}
-.todoList {
-  display: grid;
-  gap: 0.15rem;
-  font-size: var(--step--2);
-  line-height: 1.45;
-}
-.todoList li {
-  display: flex;
-  gap: 0.4rem;
-}
-.todoList li::before {
-  content: "☐";
-  flex: none;
-}
-.todoList li[data-done="true"] {
-  color: var(--text-muted);
-  text-decoration: line-through;
-}
-.todoList li[data-done="true"]::before {
-  content: "☑";
-}
-
-.clock,
-.sprout {
-  position: relative;
-  z-index: 1;
-  margin-top: -0.9rem;
-}
 .clock {
-  grid-area: clock;
-  rotate: -2deg;
-  margin-left: var(--space-4);
+  width: fit-content;
+  rotate: -1.5deg;
 }
-.sprout {
-  grid-area: sprout;
-  rotate: 1.5deg;
-  margin-right: var(--space-3);
-}
-
-.icons {
-  grid-area: icons;
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
+/* short desktop windows: the copy column needs the room */
+@media (min-width: 60rem) and (max-height: 50rem) {
+  .copy {
+    gap: var(--space-4);
+  }
+  .clock {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------------------ sections */
@@ -229,15 +152,6 @@
 /* -------------------------------------------------------------- mobile */
 
 @media (max-width: 60rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .board {
-    max-width: 34rem;
-    width: 100%;
-    margin-inline: auto;
-    margin-top: var(--space-4);
-  }
   .gardenRow {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -247,34 +161,6 @@
 }
 
 @media (max-width: 34rem) {
-  .board {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "desk desk"
-      "clock sprout"
-      "note note"
-      "icons icons";
-    column-gap: var(--space-3);
-  }
-  .clock {
-    margin-left: var(--space-2);
-  }
-  .sprout {
-    margin-right: var(--space-1);
-  }
-  .todo {
-    grid-area: note;
-    position: relative;
-    top: auto;
-    right: auto;
-    width: auto;
-    margin: var(--space-6) var(--space-4) 0;
-  }
-  .icons {
-    display: flex;
-    justify-content: space-around;
-    margin-top: var(--space-5);
-  }
   .teaserArt {
     width: 100%;
     justify-content: space-around;

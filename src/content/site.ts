@@ -25,6 +25,8 @@ export const site = {
   status: "tinkering",
   links: {
     github: "https://github.com/Ari-gay-tor",
+    /** Booking page for a call. */
+    cal: "https://cal.com/clicklyft",
     /** TODO(ari): a public email address. Empty = the email link is hidden. */
     email: "",
   },
@@ -278,5 +280,5 @@ export const me = {
     },
   ],
   sayHi:
-    "I'm happy to talk about systems, side projects, local models or a good horror game. GitHub is the best place to find me for now.",
+    "I'm happy to talk about systems, side projects, local models or a good horror game. Book a call, or find me on GitHub.",
 } as const;

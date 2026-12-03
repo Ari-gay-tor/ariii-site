@@ -1,0 +1,13 @@
+/* Assemble: once the sprite is in view its pixels snap on one by one, in the shuffled
+ * order set by --i, spread over about 600ms in total (--n is the pixel count on the svg).
+ * Pixels are hidden only after hydration (the client sets data-assemble) and never with
+ * reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .svg[data-assemble="pending"] rect {
+    opacity: 0;
+    animation: none;
+  }
+  .svg[data-assemble="in"] rect {
+    transition: opacity 1ms steps(1, end) calc(var(--i) * 600ms / var(--n));
+  }
+}

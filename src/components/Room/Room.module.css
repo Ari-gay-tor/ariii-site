@@ -1,0 +1,232 @@
+/*
+ * Hero stage. Base rules are the unpinned layout (poster / reduced motion):
+ * copy, then the room. The pinned layout is opted into with data-pin="1" and
+ * only when motion is allowed, so reduced-motion users never see a pin
+ * (even before hydration).
+ */
+
+.hero {
+  --menubar: 3rem;
+  /* menu bar plus the marquee strip under it: what the first screen loses */
+  --chrome: 4.8rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.copyInner {
+  padding-block: clamp(2rem, 1rem + 3vw, 4rem) var(--space-5);
+}
+
+.stage {
+  position: relative;
+  height: min(30rem, 78svh);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4) var(--space-4) var(--space-8);
+  transition: opacity 0.2s linear 0.9s;
+}
+.posterBox {
+  width: min(34rem, 92%);
+}
+.hero[data-ready="1"] .poster {
+  opacity: 0;
+}
+
+.canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+.canvas[hidden] {
+  display: none;
+}
+.canvas[data-ready="1"] {
+  opacity: 1;
+}
+.canvas[data-hot="1"] {
+  cursor: pointer;
+}
+
+.runway {
+  display: none;
+}
+
+/* ---------------------------------------------------------- desk items */
+
+.chipsWrap {
+  position: absolute;
+  inset: auto 0 var(--space-4);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+.chipsRow {
+  width: min(100% - 2 * var(--gutter), var(--page-max));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.chipsLabel {
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 2px 2px 0 var(--accent);
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+.chip:hover,
+.chip:focus-visible {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--accent-strong);
+  color: var(--text);
+}
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent-ink);
+}
+
+/* ------------------------------------------------------------- tooltip */
+
+.tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  padding: 0.25rem 0.6rem;
+  border: 2px solid var(--px-ink);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--lavender-300);
+  color: var(--text);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tip[hidden] {
+  display: none;
+}
+
+/* ----------------------------------------------------------- wide, unpinned */
+
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+  .copyInner {
+    width: auto;
+    margin-inline: 0;
+    padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2)) 0;
+  }
+  .stage {
+    height: min(36rem, 82svh);
+  }
+  .chipsRow {
+    width: auto;
+    margin-inline: var(--space-4);
+  }
+}
+
+/* ------------------------------------------------------------- pinned */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-pin="1"] {
+    display: block;
+  }
+  .hero[data-pin="1"] .stage {
+    position: sticky;
+    top: var(--menubar);
+    z-index: 3;
+    height: calc(100svh - var(--chrome));
+  }
+  .hero[data-pin="1"] .runway {
+    display: block;
+    height: 100svh;
+  }
+  .hero[data-pin="1"][data-done="1"] .stage {
+    pointer-events: none;
+  }
+  .hero[data-pin="1"][data-done="1"] .chipsWrap {
+    opacity: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .hero[data-pin="1"] .runway {
+      height: 160svh;
+    }
+    /* the ~/built window starts underneath the stage, so the dissolve reveals it */
+    .hero[data-pin="1"] {
+      margin-bottom: -40svh;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .hero[data-pin="1"] .copyWrap {
+      position: sticky;
+      top: var(--menubar);
+      z-index: 4;
+      height: 0;
+    }
+    .hero[data-pin="1"] .copyInner {
+      display: flex;
+      align-items: safe center;
+      width: min(100% - 2 * var(--gutter), var(--page-max));
+      margin-inline: auto;
+      padding: 0;
+      height: calc(100svh - var(--chrome));
+      pointer-events: none;
+      opacity: var(--copy-o, 1);
+      transform: translateY(var(--copy-y, 0px));
+    }
+    .hero[data-pin="1"] .copyInner > * {
+      width: min(32rem, 42%);
+      pointer-events: auto;
+    }
+    .hero[data-pin="1"][data-copy="hidden"] .copyInner {
+      visibility: hidden;
+    }
+    .hero[data-pin="1"] .poster {
+      inset: 0 0 0 38%;
+    }
+    /* under the room, clear of the copy column and its clock */
+    .hero[data-pin="1"] .chipsRow {
+      width: min(100% - 2 * var(--gutter), var(--page-max));
+      margin-inline: auto;
+      justify-content: flex-end;
+    }
+  }
+}

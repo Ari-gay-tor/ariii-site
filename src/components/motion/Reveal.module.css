@@ -1,0 +1,4 @@
+/* Zero-box wrapper: the window lays out exactly as it did without it. */
+.reveal {
+  display: contents;
+}

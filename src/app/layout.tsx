@@ -4,6 +4,8 @@ import { site } from "@/content/site";
 import { MenuBar } from "@/components/MenuBar/MenuBar";
 import { Marquee } from "@/components/Marquee/Marquee";
 import { Footer } from "@/components/Footer/Footer";
+import { PixelWipeProvider } from "@/components/motion/PixelWipe";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "@/styles/tokens.css";
 import "./globals.css";
 
@@ -46,13 +48,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${pixel.variable}`}>
       <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <MenuBar />
-        <Marquee items={site.marquee} />
-        <main id="main">{children}</main>
-        <Footer />
+        <SmoothScroll />
+        <PixelWipeProvider>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <MenuBar />
+          <Marquee items={site.marquee} />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+        </PixelWipeProvider>
       </body>
     </html>
   );

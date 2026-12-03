@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { Accent } from "@/content/site";
 import { cx } from "@/lib/cx";
+import { Reveal } from "@/components/motion/Reveal";
+import { ScrambleText } from "@/components/motion/ScrambleText";
 import styles from "./Window.module.css";
 
 type Props = {
@@ -33,18 +35,25 @@ export function Window({
   children,
 }: Props) {
   return (
-    <Tag id={id} aria-labelledby={labelledBy} className={cx(styles.window, className)} data-accent={accent}>
-      <div className={styles.titlebar}>
-        <span className={styles.dots} aria-hidden="true">
+    <Reveal>
+      <Tag id={id} aria-labelledby={labelledBy} className={cx(styles.window, className)} data-accent={accent}>
+        <div className={styles.titlebar}>
+          <span className={styles.dots} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <ScrambleText as="span" className={styles.title} text={title} />
+          <span className={styles.stripes} aria-hidden="true" />
+          {meta ? <span className={styles.meta}>{meta}</span> : null}
+        </div>
+        <div className={cx(styles.body, flush && styles.flush, bodyClassName)}>{children}</div>
+        <span className={styles.zoom} aria-hidden="true">
           <i />
           <i />
           <i />
         </span>
-        <span className={styles.title}>{title}</span>
-        <span className={styles.stripes} aria-hidden="true" />
-        {meta ? <span className={styles.meta}>{meta}</span> : null}
-      </div>
-      <div className={cx(styles.body, flush && styles.flush, bodyClassName)}>{children}</div>
-    </Tag>
+      </Tag>
+    </Reveal>
   );
 }

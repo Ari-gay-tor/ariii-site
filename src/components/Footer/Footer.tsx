@@ -18,6 +18,10 @@ export function Footer() {
           <a href={site.links.github} target="_blank" rel="noreferrer">
             github
           </a>{" "}
+          ·{" "}
+          <a href={site.links.cal} target="_blank" rel="noreferrer">
+            book a call
+          </a>{" "}
           · © {year} {site.name}
         </p>
       </div>

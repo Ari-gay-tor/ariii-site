@@ -83,6 +83,19 @@
   --px-butter: var(--butter-300);
   --px-wood: var(--wood-300);
   --px-wood-deep: var(--wood-500);
+  /* room-only additions (voxel room, src/lib/voxels) */
+  --px-cream: #f3ead9;
+  --px-cream-deep: #d9cdb2;
+  --px-cream-shade: #b8ab90;
+  --px-slate: var(--ink-500);
+
+  /* ---------- Night palette (room night mode) ----------
+   * The room's day palette is blended toward --night-shade by --night-amount;
+   * the lamp pool keeps the day palette, tinted by --night-warm.
+   */
+  --night-shade: #1f1a3d;
+  --night-amount: 0.52;
+  --night-warm: #ffd79a;
 
   /* ---------- Type ---------- */
   --font-display: "Fraunces", Georgia, serif; /* overridden by next/font */

@@ -209,6 +209,7 @@
   align-items: flex-end;
   gap: 0.35rem;
   height: 100%;
+  perspective: 700px;
 }
 
 .spine {
@@ -223,10 +224,17 @@
   border: var(--border-width) solid var(--border-strong);
   border-radius: 4px 4px 2px 2px;
   box-shadow: inset -5px 0 0 color-mix(in srgb, var(--accent-strong) 70%, transparent);
-  transition: transform var(--dur-2) var(--ease-spring);
+  transform-origin: 50% 100%;
+  transition:
+    transform var(--dur-3) var(--ease-spring),
+    box-shadow var(--dur-3) var(--ease-out);
 }
+/* Hover only: spines are not interactive, so they get no focus state. */
 .spine:hover {
-  transform: translateY(-0.6rem) rotate(-2deg);
+  transform: translateY(-10px) rotateX(-10deg);
+  box-shadow:
+    inset -5px 0 0 color-mix(in srgb, var(--accent-strong) 70%, transparent),
+    0 16px 18px -12px rgb(42 37 56 / 0.55);
 }
 .spine span {
   writing-mode: vertical-rl;

@@ -523,7 +523,14 @@ export function createRoom(
   function keyframes(p: number): Cam {
     const asp = lw / lh;
     const cx0 = desktopOverlay() ? 0.36 : 0;
-    const fit = Math.max(33, 31 / (asp * (1 - Math.abs(cx0))));
+    // In the desktop overlay the room (about 28 units wide) must stay right of
+    // the copy column, which ends at ~43% of the stage: W >= 31 / 0.46 keeps
+    // its left edge at ~47% whatever the aspect ratio.
+    const fit = Math.max(
+      33,
+      31 / (asp * (1 - Math.abs(cx0))),
+      cx0 ? 31 / (asp * 0.46) : 0,
+    );
     const k0: Cam = {
       az: 45,
       el: 30,

@@ -23,6 +23,7 @@ Force a time of day for the sky: add `?time=dawn`, `?time=day`, `?time=dusk`, `?
 | Publish writing | Post on Substack. The homepage pulls the feed and refreshes it every hour. |
 | Change colours, type, spacing, radii, shadows | `src/styles/tokens.css` (the only place values are defined) |
 | Change the sky's colours per time of day | `src/components/Sky/palette.ts` |
+| Add a photo to the room | drop it in `public/room/`, add a line to `src/content/room.ts` |
 | Edit an island illustration | `src/components/Islands/<Name>Island.tsx` |
 | Change the homepage / me page layout | `src/app/page.tsx` + `home.module.css`, `src/app/me/page.tsx` + `me.module.css` |
 

@@ -1,0 +1,473 @@
+/* The room. Nothing here paints a background behind the scene: the window glass is a
+   real hole in the wall, so the sky layer behind the page shows through it. */
+
+.section {
+  padding-top: var(--space-8);
+}
+
+.stage {
+  position: relative;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  aspect-ratio: 1000 / 640;
+  container-type: inline-size;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ photos */
+
+.photo {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+}
+/* a generous tap area without changing the look */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.photo:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+  border-radius: 4px;
+  z-index: 6;
+}
+.photo:hover {
+  z-index: 5;
+}
+
+.frame {
+  display: block;
+  padding: 7% 7% 20%;
+  background: var(--cloud-50);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-small);
+}
+.ph {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--aspect, 1);
+  overflow: hidden;
+  background: var(--surface-sunk);
+  outline: 1px solid rgb(43 42 74 / 0.18);
+}
+.img {
+  object-fit: cover;
+}
+
+/* the monitor: the photo is the screen */
+.screen .frame {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: none;
+}
+.screen .ph {
+  outline: 0;
+}
+.screen:focus-visible {
+  border-radius: 6px;
+}
+
+/* tape and pins */
+.deco {
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+.tape-blush,
+.tape-mint,
+.tape-apricot {
+  top: -6%;
+  width: 46%;
+  height: 13%;
+  transform: translateX(-50%) rotate(-3deg);
+  opacity: 0.9;
+  border: 1px solid rgb(43 42 74 / 0.25);
+}
+.tape-blush {
+  background: repeating-linear-gradient(45deg, var(--blush-300) 0 4px, var(--blush-200) 4px 8px);
+}
+.tape-mint {
+  background: repeating-linear-gradient(45deg, var(--mint-300) 0 4px, var(--mint-200) 4px 8px);
+}
+.tape-apricot {
+  background: repeating-linear-gradient(45deg, var(--apricot-300) 0 4px, var(--apricot-200) 4px 8px);
+}
+.pin-blush,
+.pin-peri {
+  top: -5%;
+  width: 11%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 3px rgb(43 42 74 / 0.3);
+}
+.pin-blush {
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--blush-300) 14%);
+}
+.pin-peri {
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--periwinkle-400) 14%);
+}
+
+/* caption label on hover / focus */
+.tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) rotate(calc(var(--tilt, 0deg) * -1));
+  white-space: nowrap;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--cloud-50);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 1.15cqw, 13px);
+  opacity: 0;
+  pointer-events: none;
+}
+.photo:hover .tip,
+.photo:focus-visible .tip {
+  opacity: 1;
+}
+.screen .tip {
+  top: calc(100% + 14px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    transition: transform var(--dur-2) var(--ease-spring);
+  }
+  .photo:hover,
+  .photo:focus-visible {
+    transform: translate(-50%, calc(-50% - 6px)) rotate(calc(var(--tilt, 0deg) * 0.2)) scale(1.07);
+  }
+  .tip {
+    transition: opacity var(--dur-1) ease;
+  }
+}
+
+/* ------------------------------------------------------------ lamp */
+
+.lamp {
+  position: absolute;
+  left: 69.2%;
+  top: 55%;
+  width: 8%;
+  aspect-ratio: 1 / 1.1;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.lamp:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.glow {
+  opacity: 0;
+  pointer-events: none;
+}
+.shade {
+  fill: var(--apricot-300);
+}
+.stage[data-lamp="on"] .glow {
+  opacity: 1;
+}
+.stage[data-lamp="on"] .shade {
+  fill: #fff1d6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glow {
+    transition: opacity var(--dur-3) ease;
+  }
+}
+
+/* ------------------------------------------------------------ fairy lights */
+
+.halo {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .halo {
+    animation: twinkle 3.6s ease-in-out infinite;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* ------------------------------------------------------------ shelf */
+
+.shelf {
+  position: absolute;
+  left: 71.5%;
+  top: 14.8%;
+  width: 22%;
+  height: 18.75%;
+}
+.spines {
+  display: flex;
+  align-items: flex-end;
+  gap: 6%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spine {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  background: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 9px 9px 3px 3px;
+  box-shadow: inset 0 0 0 3px var(--accent-soft);
+}
+.spine:nth-child(3) {
+  transform: rotate(3deg);
+  transform-origin: bottom left;
+}
+.spine span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 24;
+  font-size: 1.12cqw;
+  line-height: 1.1;
+  color: var(--text);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hint {
+  margin-top: var(--space-3);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--sky-ink);
+}
+
+/* ------------------------------------------------------------ strip */
+
+.strip {
+  display: none;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-2) var(--gutter) var(--space-3);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  -webkit-overflow-scrolling: touch;
+}
+.stripItem {
+  flex: 0 0 9rem;
+  scroll-snap-align: start;
+}
+.card {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.6rem 0.4rem;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: var(--cloud-50);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-small);
+  cursor: pointer;
+}
+.card:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.cardPh {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.1;
+  overflow: hidden;
+  background: var(--surface-sunk);
+}
+.cardCap {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.35;
+  color: var(--text);
+}
+
+@media (max-width: 39.99rem) {
+  .strip {
+    display: flex;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .tip {
+    display: none;
+  }
+  .frame {
+    border-width: 0.5px;
+  }
+}
+@media (min-width: 40rem) {
+  .strip.hasExtra {
+    display: flex;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .hasExtra .stripItem:not([data-extra]) {
+    display: none;
+  }
+  .hint {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------ lightbox */
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: auto;
+  color: var(--text);
+}
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+.lightbox::backdrop {
+  background: rgb(43 42 74 / 0.55);
+  backdrop-filter: blur(5px);
+}
+
+.lbCard {
+  position: relative;
+  max-width: min(92vw, 64rem);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background: var(--cloud-50);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-window);
+}
+.lbFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+.lbImg {
+  /* width is fixed up front (from the photo ratio) so the card never jumps while the image loads */
+  width: min(calc(100vw - 6rem), calc(68vh * var(--ar, 1.5)), 58rem);
+  height: auto;
+  aspect-ratio: var(--ar, 1.5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+.lbCaption {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  color: var(--text);
+}
+.lbNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+.lbCount {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-soft);
+}
+.navBtn,
+.lbClose {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--text);
+  background: var(--periwinkle-100);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+.navBtn:hover,
+.lbClose:hover {
+  background: var(--periwinkle-200);
+}
+.navBtn:focus-visible,
+.lbClose:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.lbClose {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] .lbCard {
+    animation: lbIn var(--dur-2) var(--ease-out);
+  }
+  .navBtn,
+  .lbClose {
+    transition: background var(--dur-1) ease;
+  }
+}
+@keyframes lbIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}

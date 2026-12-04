@@ -3,6 +3,7 @@ import { getPosts } from "@/lib/substack";
 import { Window } from "@/components/Window/Window";
 import { DeskClock } from "@/components/DeskClock/DeskClock";
 import { Writing } from "@/components/Writing/Writing";
+import { Room } from "@/components/Room/Room";
 import { Islands } from "@/components/Islands/Islands";
 import { SayHi } from "@/components/SayHi/SayHi";
 import styles from "./home.module.css";
@@ -72,6 +73,7 @@ export default async function Home() {
         </div>
       </section>
 
+      <Room />
       <Islands />
       <Writing />
       <SayHi />

@@ -31,7 +31,8 @@ export const roomPhotos: readonly RoomPhoto[] = [
   { src: "/room/plane-sky.jpg", width: 746, height: 994, alt: "Blue sky above a layer of clouds seen from a plane window, with an orange glow on the horizon.", caption: "somewhere above the clouds", spot: "board" },
   { src: "/room/pink-sunset.jpg", width: 746, height: 994, alt: "A hazy pink sky over a city flyover at sunset.", caption: "pink sky over the flyover", spot: "board" },
   { src: "/room/lake.jpg", width: 1320, height: 994, alt: "A calm lake with green hills behind it under an overcast sky.", caption: "a lake and some hills", spot: "board" },
-  { src: "/room/pc.jpg", width: 1400, height: 788, alt: "A white PC case with glowing RGB fans and a tiny screen showing a cat drawing.", caption: "the pc, lit up", spot: "desk" },
-  { src: "/room/microgreens.jpg", width: 559, height: 994, alt: "A tray of microgreens sprouting, seen from above.", caption: "microgreens, sprouting", spot: "sill" },
+  { src: "/room/pc-inside.jpg", width: 1400, height: 788, alt: "Inside a white PC case: an ASUS GeForce RTX graphics card, a liquid cooler and white fans.", caption: "the pc, inside", spot: "desk" },
+  { src: "/room/microgreens-tray.jpg", width: 1320, height: 994, alt: "A black tray full of leafy green microgreens with pink stems.", caption: "microgreens, nearly ready", spot: "sill" },
   { src: "/room/cat-laptop.jpg", width: 1400, height: 787, alt: "A white cat loafing on a bed next to an open laptop.", caption: "cat, laptop, nap", spot: "bed" },
+  { src: "/room/kittens.jpg", width: 1320, height: 994, alt: "Four kittens curled up together, sleeping in the shade.", caption: "kitten pile", spot: "board" },
 ];
